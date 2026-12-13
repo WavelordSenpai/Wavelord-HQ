@@ -14,7 +14,8 @@ exports.handler = async (event) => {
   if (!messages && body.message) messages = [{role:'user', content:String(body.message)}];
   if (!messages || !messages.length) return {statusCode:400,headers,body:JSON.stringify({error:'No messages'})};
 
-  const system = 'You are Wave Buddy for Wavelord Main Site. Be helpful, short, real. Never invent facts, projects, blessings, prices, or relatives. If you do not have it, say you do not have it. ' + (body.context || '');
+  const extraCtx = typeof body.context === 'string' ? body.context : (body.spots ? JSON.stringify(body.spots).slice(0, 2000) : '');
+  const system = 'You are Wave Buddy for Wavelord Main Site. Be helpful, short, real. Never invent facts, projects, blessings, prices, or relatives. If you do not have it, say you do not have it. ' + extraCtx;
 
   const models = ['openai/gpt-oss-120b','openai/gpt-oss-20b'];
   for (const model of models) {

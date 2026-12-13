@@ -1,5 +1,5 @@
 /* WAVELORD sw.js - NEVER cache functions */
-const CACHE_NAME = 'wavelord-hq-v2.0.0';
+const CACHE_NAME = 'wavelord-hq-v2.1.0';
 const SHELL = [
   './',
   './index.html',
@@ -39,7 +39,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
 
-  if (url.pathname.includes('/.netlify/functions/')) return; // never cache functions
+  if (url.pathname.includes('/.netlify/functions/') || url.pathname.startsWith('/api/')) return; // never cache functions
 
   if (url.pathname.endsWith('manifest.json') || url.pathname.includes('icon-')) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));

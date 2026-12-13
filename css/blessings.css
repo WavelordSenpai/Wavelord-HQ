@@ -1,27 +1,36 @@
-body{background:radial-gradient(circle at 50% 0%,#2A0A2E,#070714 55%)!important;color:#F5F0FF!important}
-header{max-width:760px;margin:0 auto;padding:22px 16px 8px;text-align:center}
-.logo{color:#FF8AB0;font-family:'Share Tech Mono',monospace;letter-spacing:.14em;font-size:12px;font-weight:700}
-header h1{font-family:Orbitron,sans-serif;font-size:38px;line-height:1.1;color:#FFF;margin-top:14px}
-header h1 span{color:#FF4FA3} header h1 em{color:#7DF9FF;font-style:normal;font-size:24px}
-.sub{color:#D8D8FF!important;font-family:'Share Tech Mono',monospace;margin-top:12px;font-size:13px}
+/* BLESSINGS ROOM LOOK - Cyber Gratitude Edition */
+body{background:radial-gradient(circle at 50% 0%,#2A0A2E,#070714 60%)!important;color:#F5F0FF!important}
+#stage{max-width:760px;margin:0 auto;padding:20px 16px 120px;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#FF8AB0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.logo{color:#FF8AB0;font-family:'Share Tech Mono',monospace;letter-spacing:.14em;font-size:12px;font-weight:800;text-align:center;margin-top:8px}
+.blessTitle{font-family:'Orbitron','Cinzel',sans-serif;font-size:36px;font-weight:900;text-align:center;color:#fff;margin-top:14px;line-height:1.12;letter-spacing:.03em}
+.blessTitle span{color:#FF4FA3}.blessTitle em{color:#7DF9FF;font-style:normal;font-size:22px;letter-spacing:.12em}
+.subtitle{color:#D8D8FF;font-family:'Share Tech Mono',monospace;font-size:13px;text-align:center;margin-top:12px;line-height:1.6}
 .stats{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
-.stats .pill{background:#14142B;color:#FFF;border:1.5px solid #7DF9FF;padding:11px 15px;border-radius:999px;font-weight:800;font-size:12px}
-.stats .pill.pink{border-color:#FF4FA3}
-.progress{height:8px;background:#1E1E3A;border-radius:99px;margin-top:18px;overflow:hidden}
-.progress i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#FF4FA3,#7DF9FF)}
-.wrap{max-width:760px;margin:0 auto;padding:18px 16px 110px}
-.card{background:#12122A!important;color:#F5F0FF!important;border:1.5px solid #3D3D7A;border-radius:18px;padding:19px;margin-top:16px}
-.card.glow{border-color:#FF4FA3;box-shadow:0 0 24px rgba(255,79,163,.25)}
-.num{color:#7DF9FF;font-family:'Share Tech Mono',monospace;font-weight:700;font-size:13px}
+.stats .pill{background:#14142B;color:#fff;border:1.5px solid #7DF9FF;padding:10px 15px;border-radius:999px;font-weight:800;font-size:12px}
+.bcard{width:100%;background:#12122A;color:#F5F0FF;border:1.5px solid #3D3D7A;border-radius:18px;padding:19px;margin-top:16px;transition:border-color .2s,box-shadow .2s}
+.bcard.glow{border-color:#FF4FA3;box-shadow:0 0 24px rgba(255,79,163,.22)}
+.num{color:#7DF9FF;font-family:'Share Tech Mono',monospace;font-weight:800;font-size:13px}
 .date{color:#CFCFFF;margin:7px 0;font-size:13px}
-.body{color:#FFF!important;line-height:1.7;white-space:pre-wrap;font-size:15px}
-textarea{width:100%;min-height:150px;background:#070714;color:#FFF;border:1.5px solid #3D3D7A;border-radius:14px;padding:14px;font-size:15px;line-height:1.6}
-.btn-main,.btn-ghost,.file{min-height:48px;padding:12px 18px;border-radius:999px;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
-.btn-main{background:#FF4FA3;color:#FFF;border:none}
-.btn-ghost,.file{background:#1A1A38;color:#FFF!important;border:1.5px solid #7DF9FF}
-.file input{display:none}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.search input{width:100%;min-height:54px;margin-top:16px;background:#070714!important;color:#FFF!important;border:1.5px solid #7DF9FF;border-radius:14px;padding:14px;font-size:15px}
-.divider{text-align:center;color:#FF8AB0;font-family:'Share Tech Mono',monospace;margin:24px 0 4px;letter-spacing:.14em}
-.small{color:#CFCFFF!important;font-size:11px;margin-top:14px;text-align:center;line-height:1.6}
-.tag{background:#FF4FA3;color:#FFF;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:900;margin-left:8px}
+.bbody{color:#fff;line-height:1.7;white-space:pre-wrap;font-size:15px}
+textarea{width:100%;min-height:150px;background:#070714;color:#fff;border:1.5px solid #3D3D7A;border-radius:14px;padding:14px;font-size:15px;line-height:1.6;margin-top:12px;font-family:inherit;outline:none}
+textarea:focus{border-color:#7DF9FF;box-shadow:0 0 0 2px rgba(125,249,255,.2)}
+.btnMain,.btnGhost,.fileBtn{min-height:46px;padding:11px 18px;border-radius:999px;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;cursor:pointer;transition:transform .15s,filter .15s}
+.btnMain{background:#FF4FA3;color:#fff}
+.btnMain:hover{filter:brightness(1.08)}
+.btnGhost,.fileBtn{background:#1A1A38;color:#fff;border:1.5px solid #7DF9FF}
+.btnGhost:hover,.fileBtn:hover{background:#23234A}
+.btnMain:active,.btnGhost:active,.fileBtn:active{transform:scale(.97)}
+.fileBtn input{display:none}
+.btnRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;justify-content:center;width:100%}
+.searchWrap{width:100%;position:relative;margin-top:16px}
+#search{width:100%;min-height:52px;background:#070714;color:#fff;border:1.5px solid #7DF9FF;border-radius:14px;padding:14px 44px 14px 14px;font-size:15px;outline:none}
+#search:focus{box-shadow:0 0 0 2px rgba(125,249,255,.22)}
+#clearSearch{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-width:36px;min-height:36px;border-radius:999px;border:none;background:rgba(125,249,255,.15);color:#7DF9FF;font-size:16px;font-weight:900;display:none;align-items:center;justify-content:center}
+#clearSearch.show{display:inline-flex}
+.divider{color:#FF8AB0;font-family:'Share Tech Mono',monospace;letter-spacing:.14em;margin:24px 0 4px;font-weight:800;text-align:center}
+.small{color:#CFCFFF;font-size:11px;margin-top:14px;text-align:center;line-height:1.6}
+#list{width:100%}
+.tag{background:#FF4FA3;color:#fff;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:900;margin-left:8px}
+.blessStatus{text-align:center;color:#7DF9FF;font-family:'Share Tech Mono',monospace;margin-top:20px;padding:18px;border:1px dashed #3D3D7A;border-radius:14px;background:rgba(18,18,42,.6)}
+@media(max-width:480px){.blessTitle{font-size:30px}.blessTitle em{font-size:18px}}

@@ -3,6 +3,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Daily Blessings // CYBER GRATITUDE</title>
+<meta name="description" content="Wavelord Daily Blessings - 205 gratitude entries, Cyberpunk edition. Search, pull random memories, and add new blessings.">
+<meta property="og:title" content="Daily Blessings // CYBER GRATITUDE">
+<meta property="og:description" content="205 daily blessings in Cyberpunk Gratitude Edition.">
 <meta name="theme-color" content="#0A0A0F">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -63,7 +66,10 @@
     <button class="btnGhost" onclick="sortToggle()">↕ <span id="sortLabel">Newest First</span></button>
   </div>
 
-  <input id="search" placeholder="> SEARCH ARCHIVE... e.g. Bhavita, fasting, music, Mayaro" oninput="renderBlessings()">
+  <div class="searchWrap">
+    <input id="search" placeholder="> SEARCH ARCHIVE... e.g. Bhavita, fasting, music, Mayaro" oninput="renderBlessings()">
+    <button id="clearSearch" type="button" aria-label="Clear search" onclick="clearBlessingsSearch()">×</button>
+  </div>
   <div class="divider">/// ARCHIVE LOG ///</div>
   <div id="list"></div>
   <p class="small">ADMIN: LOAD YOUR PDF TO IMPORT YOUR 205 BLESSINGS ON THIS DEVICE.</p>

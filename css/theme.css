@@ -1,16 +1,23 @@
-/* WAVELORD THEME - shared, edit colors here once */
+/* WAVELORD THEME - Obsidian + Gold */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Share+Tech+Mono&display=swap');
+
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#0A0A0F;--card:#16161F;--gold:#D4AF37;--gold2:#F3C677;--text:#F5F0E6;--muted:#E8DFC8;--line:#554A28}
-html,body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100%}
+:root{--bg:#0A0A0F;--card:#16161F;--gold:#D4AF37;--gold2:#F3C677;--crimson:#C1272D;--teal:#14B8A6;--text:#F5F0E6;--muted:#E8DFC8;--line:#554A28}
+html,body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;min-height:100%;overflow-x:hidden}
 #appWrap.hidden{display:none!important}
-#appHeader{position:sticky;top:0;z-index:900;background:#111018;border-bottom:1.5px solid var(--gold);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.brand{font-weight:900;letter-spacing:.08em;color:#fff}.brand b{color:var(--gold)}
-.headBtns{display:flex;gap:8px;flex-wrap:wrap}
-.headBtn{min-height:48px;padding:11px 16px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold);color:#0A0A0F;font-weight:900;font-size:14px;cursor:pointer}
+#appHeader{position:sticky;top:0;z-index:900;background:rgba(17,16,24,.94);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--gold);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:'Cinzel',Georgia,serif;font-weight:900;letter-spacing:.08em;color:#fff;flex:1;min-width:0}.brand b{color:var(--gold)}
+.headBtns{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.headBtn{min-height:44px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold);color:#0A0A0F;font-weight:800;font-size:13px;cursor:pointer;transition:transform .15s,background .15s}
+.headBtn:hover{background:var(--gold2)}
+.headBtn:active{transform:scale(.97)}
 .headBtn.ghost{background:#1A1A24;color:var(--gold2)}
-#lockBtn{display:none}body.is-admin #lockBtn{display:inline-block}
+.headBtn.ghost:hover{background:#242014}
+#lockBtn{display:none}body.is-admin #lockBtn{display:inline-flex;align-items:center}
 body.is-admin #adminBtn{background:#1A1A24;color:var(--gold2)}
-.backBtn{display:inline-flex;align-items:center;min-height:48px;padding:12px 18px;margin:16px 0;background:var(--gold);color:#0A0A0F;font-weight:900;font-size:15px;text-decoration:none;border-radius:999px;border:2px solid var(--gold2)}
+.backBtn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;margin:16px 0;background:var(--gold);color:#0A0A0F;font-weight:900;font-size:14px;text-decoration:none;border-radius:999px;border:2px solid var(--gold2);transition:transform .15s,background .15s}
+.backBtn:hover{background:var(--gold2)}
+.backBtn:active{transform:scale(.97)}
 .badge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:#1F1A08;color:var(--gold2);border:1px solid var(--gold)}
 .badge.pink{background:#2A0A14;color:#FF8AB0;border-color:#FF8AB0}
 [data-admin-only]{display:none!important}

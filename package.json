@@ -1,0 +1,15 @@
+{
+  "name": "wavelord-hq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wavelord Headquarters - Portfolio, Daily Blessings, and Wave Buddy AI.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check netlify/functions/groq-chat.js",
+    "lint": "node --check server.js && node --check netlify/functions/groq-chat.js && node --check js/admin.js && node --check js/blessings.js && node --check js/buddy.js && node --check js/errorLogger.js && node --check js/portfolio.js && node --check sw.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

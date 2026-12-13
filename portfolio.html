@@ -3,6 +3,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Wavelord Headquarters - My Projects</title>
+<meta name="description" content="Wavelord Headquarters Portfolio - 22 games, apps, tools, research, collections, and gifts.">
+<meta property="og:title" content="Wavelord Headquarters - My Projects">
+<meta property="og:description" content="22 projects: games, apps, tools, research, collections, and gifts.">
 <meta name="theme-color" content="#0A0A0F">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -28,16 +31,22 @@
   <p class="subtitle">Games, apps, tools, research, collections, and gifts I built. Tap any card to open it.</p>
   <div id="dominoWrap"></div><div id="floor"></div>
   <button id="replay" onclick="playFall()">Replay fall</button>
-  <div id="filters">
-    <button class="filter active" onclick="filterCards('all',this)">All</button>
-    <button class="filter" onclick="filterCards('game',this)">Games</button>
-    <button class="filter" onclick="filterCards('app',this)">Apps</button>
-    <button class="filter" onclick="filterCards('canva',this)">Canva</button>
-    <button class="filter" onclick="filterCards('research',this)">Research</button>
-    <button class="filter" onclick="filterCards('docs',this)">Collections</button>
-    <button class="filter" onclick="filterCards('gift',this)">Gifts</button>
-    <button class="filter" onclick="filterCards('private',this)">Private</button>
+  <div id="projSearchWrap">
+    <input id="projSearch" type="search" placeholder="Search 22 projects (e.g. chess, canva, replit, research)..." oninput="filterCards()">
+    <button id="projClear" type="button" aria-label="Clear search" onclick="clearProjSearch()">×</button>
   </div>
+  <div id="filters">
+    <button class="filter active" data-cat="all" onclick="filterCards('all',this)">All</button>
+    <button class="filter" data-cat="game" onclick="filterCards('game',this)">Games</button>
+    <button class="filter" data-cat="app" onclick="filterCards('app',this)">Apps</button>
+    <button class="filter" data-cat="tool" onclick="filterCards('tool',this)">Tools</button>
+    <button class="filter" data-cat="canva" onclick="filterCards('canva',this)">Canva</button>
+    <button class="filter" data-cat="research" onclick="filterCards('research',this)">Research</button>
+    <button class="filter" data-cat="docs" onclick="filterCards('docs',this)">Collections</button>
+    <button class="filter" data-cat="gift" onclick="filterCards('gift',this)">Gifts</button>
+    <button class="filter" data-cat="private" onclick="filterCards('private',this)">Private</button>
+  </div>
+  <div id="projCount">Showing 22 of 22 projects</div>
   <div id="grid">
     <a class="card featured" data-cat="research" href="https://gleaming-horse-b32609.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Research • Featured</span><span>↗</span></div><h3>Plandemic - 4 Years In The Making</h3><p>Took 4 years to complete. Shows alternative sides to stories during Covid. Huge knowledge pool for diligent research.</p><div class="cardMeta"><span class="pill">4 Years Work</span><span class="pill">Covid Research</span><span class="pill">Knowledge Pool</span></div><div class="cardFoot"><span>Explore research →</span><small>Netlify</small></div></a>
     <a class="card" data-cat="game" href="https://view.genially.com/682cc40a284614819c48741e" target="_blank" rel="noopener"><div class="cardTop"><span class="badge pink">Game • Genially</span><span>↗</span></div><h3>Alchemical Dungeon</h3><p>Game I made using a Genially template. Explore the dungeon, alchemy style.</p><div class="cardMeta"><span class="pill">Genially</span><span class="pill">Dungeon</span><span class="pill">Alchemy</span></div><div class="cardFoot"><span>Play Alchemical Dungeon →</span><small>Genially</small></div></a>
@@ -62,6 +71,7 @@
     <a class="card" data-cat="gift" href="https://extraordinary-brioche-8f996d.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">For Sam • Learning</span><span>↗</span></div><h3>Sam - Source Card Basics</h3><p>Showing Sam the basics of source cards. Simple, clear, easy to learn from.</p><div class="cardMeta"><span class="pill">Study</span><span class="pill">Basics</span></div><div class="cardFoot"><span>View basics →</span><small>Netlify</small></div></a>
     <a class="card" data-cat="gift" href="https://tiny-piroshki-089e4e.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Gift • For Nazeema</span><span>↗</span></div><h3>For My Best Friend Nazeema</h3><p>Made for my best friend Nazeema. A page just for her.</p><div class="cardMeta"><span class="pill">Best Friend</span><span class="pill">Personal</span></div><div class="cardFoot"><span>Open for Nazeema →</span><small>Netlify</small></div></a>
   </div>
+  <div id="projEmpty">No projects match that filter or search. Tap All or clear search to view all 22 projects.</div>
   <div id="more"><h3>More coming soon</h3><p>Send me your next project link and I will add it here.</p></div>
   <p class="foot">Wavelord Headquarters • Built by hand • Tap a card to open the project</p>
 </main>
