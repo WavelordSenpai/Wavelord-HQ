@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Wavelord Headquarters - My Projects</title>
+<meta name="theme-color" content="#0A0A0F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/buddy.css">
+</head>
+<body>
+<div id="appWrap">
+<header id="appHeader">
+  <div class="brand">WAVELORD <b>HQ</b></div>
+  <div class="headBtns">
+    <button class="headBtn" id="adminBtn" onclick="adminLogin()">🔐 Admin Login</button>
+    <button class="headBtn ghost" id="lockBtn" onclick="adminLock()">Lock</button>
+    <button class="headBtn ghost" onclick="minimizeApp()">— Minimize</button>
+  </div>
+</header>
+<main id="stage">
+  <div id="top"><span>Wavelord Headquarters • <b>Portfolio</b></span><span>22 Projects</span></div>
+  <a class="backBtn" href="index.html">← Back to Home</a>
+  <div class="title">My work, <span>all in one place</span></div>
+  <p class="subtitle">Games, apps, tools, research, collections, and gifts I built. Tap any card to open it.</p>
+  <div id="dominoWrap"></div><div id="floor"></div>
+  <button id="replay" onclick="playFall()">Replay fall</button>
+  <div id="filters">
+    <button class="filter active" onclick="filterCards('all',this)">All</button>
+    <button class="filter" onclick="filterCards('game',this)">Games</button>
+    <button class="filter" onclick="filterCards('app',this)">Apps</button>
+    <button class="filter" onclick="filterCards('canva',this)">Canva</button>
+    <button class="filter" onclick="filterCards('research',this)">Research</button>
+    <button class="filter" onclick="filterCards('docs',this)">Collections</button>
+    <button class="filter" onclick="filterCards('gift',this)">Gifts</button>
+    <button class="filter" onclick="filterCards('private',this)">Private</button>
+  </div>
+  <div id="grid">
+    <a class="card featured" data-cat="research" href="https://gleaming-horse-b32609.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Research • Featured</span><span>↗</span></div><h3>Plandemic - 4 Years In The Making</h3><p>Took 4 years to complete. Shows alternative sides to stories during Covid. Huge knowledge pool for diligent research.</p><div class="cardMeta"><span class="pill">4 Years Work</span><span class="pill">Covid Research</span><span class="pill">Knowledge Pool</span></div><div class="cardFoot"><span>Explore research →</span><small>Netlify</small></div></a>
+    <a class="card" data-cat="game" href="https://view.genially.com/682cc40a284614819c48741e" target="_blank" rel="noopener"><div class="cardTop"><span class="badge pink">Game • Genially</span><span>↗</span></div><h3>Alchemical Dungeon</h3><p>Game I made using a Genially template. Explore the dungeon, alchemy style.</p><div class="cardMeta"><span class="pill">Genially</span><span class="pill">Dungeon</span><span class="pill">Alchemy</span></div><div class="cardFoot"><span>Play Alchemical Dungeon →</span><small>Genially</small></div></a>
+    <a class="card" data-cat="game" href="https://view.genially.com/6a31d62dbae74fdca368c4ed" target="_blank" rel="noopener"><div class="cardTop"><span class="badge pink">Game • Genially</span><span>↗</span></div><h3>Wavelord Encryption Room</h3><p>Escape room game I made with Genially. Crack the codes, get out of the encryption room.</p><div class="cardMeta"><span class="pill">Genially</span><span class="pill">Escape Room</span><span class="pill">Codes</span></div><div class="cardFoot"><span>Enter the room →</span><small>Genially</small></div></a>
+    <a class="card" data-cat="game" href="https://view.genially.com/6a317fe7d491e963e695f7e5" target="_blank" rel="noopener"><div class="cardTop"><span class="badge pink">Game • Genially</span><span>↗</span></div><h3>Wavelord Logical Fallacy Game</h3><p>Learn logical fallacies by playing. Spot the bad argument, win the game.</p><div class="cardMeta"><span class="pill">Genially</span><span class="pill">Logic</span><span class="pill">Critical Thinking</span></div><div class="cardFoot"><span>Play fallacy game →</span><small>Genially</small></div></a>
+    <a class="card" data-cat="canva" href="https://canva.link/7dsxq9vyeyiu1w1" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Canva • Chess Lore</span><span>↗</span></div><h3>Wavelord Chess - Lores & Characters</h3><p>Wavelord chess I made in Canva. I made lores and characters for every piece on the chess board.</p><div class="cardMeta"><span class="pill">Canva</span><span class="pill">Chess Lore</span><span class="pill">Characters</span></div><div class="cardFoot"><span>Meet the pieces →</span><small>Canva</small></div></a>
+    <a class="card" data-cat="canva" href="https://canva.link/m3cr5xp5zytgqjn" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Canva • Codex of Clarity</span><span>↗</span></div><h3>Codex of Clarity</h3><p>Game I made in Canva about helping people think critically. Educational overall.</p><div class="cardMeta"><span class="pill">Canva</span><span class="pill">Critical Thinking</span><span class="pill">Educational</span></div><div class="cardFoot"><span>Open Codex →</span><small>Canva</small></div></a>
+    <a class="card" data-cat="canva" href="https://canva.link/wssyjyxkudxbbw0" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Canva • Zine</span><span>↗</span></div><h3>Alchemy of Self - Zine</h3><p>Website for the Alchemy of Self zine I made. My zine, in Canva.</p><div class="cardMeta"><span class="pill">Canva</span><span class="pill">Zine</span><span class="pill">Alchemy of Self</span></div><div class="cardFoot"><span>Read the zine →</span><small>Canva</small></div></a>
+    <a class="card" data-cat="app" href="https://cosmic-lexicon--WavelordSenpai.replit.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">App • Dictionary</span><span>↗</span></div><h3>My Own Special Dictionary - Cosmic Lexicon</h3><p>My own special dictionary. Words, meanings, my way.</p><div class="cardMeta"><span class="pill">Replit</span><span class="pill">Dictionary</span><span class="pill">My Words</span></div><div class="cardFoot"><span>Look up a word →</span><small>Replit</small></div></a>
+    <a class="card" data-cat="app" href="https://637bbe72-fcb5-4c9c-831c-61debd745bad-00-cxaas4mueekj.janeway.replit.dev/?nativeBrowserPresentationStyle=fullScreen" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">App • Movies / Anime</span><span>↗</span></div><h3>My Movie, Anime & TV Show App</h3><p>My app for movies, anime, and TV shows. Browse, find something to watch.</p><div class="cardMeta"><span class="pill">Replit</span><span class="pill">Movies</span><span class="pill">Anime</span><span class="pill">TV Shows</span></div><div class="cardFoot"><span>Open the app →</span><small>Replit</small></div></a>
+    <a class="card" data-cat="docs" href="https://gamma.app/docs/21ro9nltikl3nav" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Collection • Poems</span><span>↗</span></div><h3>My Poems</h3><p>A collection of all my poems. Everything I have written, in one place.</p><div class="cardMeta"><span class="pill">Poetry</span><span class="pill">My Writing</span></div><div class="cardFoot"><span>Read my poems →</span><small>Gamma.app</small></div></a>
+    <a class="card" data-cat="docs" href="https://gamma.app/docs/cwoezvv1sh31gsu" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Collection • Jokes</span><span>↗</span></div><h3>My Joke Collection</h3><p>A site for a collection of jokes. All the best ones I have collected.</p><div class="cardMeta"><span class="pill">Funny</span><span class="pill">Jokes</span></div><div class="cardFoot"><span>Laugh a little →</span><small>Gamma.app</small></div></a>
+    <a class="card" data-cat="docs" href="https://gamma.app/docs/gof0p98viwp5hya" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Collection • Interesting Finds</span><span>↗</span></div><h3>Interesting Things I Found</h3><p>A collection of interesting things I found on the net. Stuff worth saving.</p><div class="cardMeta"><span class="pill">Curated</span><span class="pill">From The Net</span></div><div class="cardFoot"><span>See what I found →</span><small>Gamma.app</small></div></a>
+    <a class="card" data-cat="docs" href="https://gamma.app/docs/mdv5cpapyrpklcz" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Collection • Brilliant Minds</span><span>↗</span></div><h3>Brilliant Minds & Researchers I Follow</h3><p>A repository of brilliant minds and researchers I follow and learn from.</p><div class="cardMeta"><span class="pill">Researchers</span><span class="pill">Thinkers</span></div><div class="cardFoot"><span>Meet the minds →</span><small>Gamma.app</small></div></a>
+    <a class="card" data-cat="docs" href="https://gamma.app/docs/ql2r6ljmmbxsgm4" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Collection • Book Summaries</span><span>↗</span></div><h3>Book Summaries</h3><p>A website I make for book summaries. The key ideas, without reading the whole book.</p><div class="cardMeta"><span class="pill">Books</span><span class="pill">Summaries</span></div><div class="cardFoot"><span>Read summaries →</span><small>Gamma.app</small></div></a>
+    <a class="card" data-cat="private" href="https://capable-zuccutto-106df3.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Private • Trusted Circle</span><span>↗</span></div><h3>For My Most Trusted Friends & Fam</h3><p>Shared only with my most trusted friends and family. A collection of valuable things.</p><div class="cardMeta"><span class="pill">Private</span><span class="pill">Valuable Collection</span></div><div class="cardFoot"><span>Open collection →</span><small>Netlify</small></div></a>
+    <a class="card" data-cat="gift" href="https://stunning-semolina-63e706.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Gift • For Vaani</span><span>↗</span></div><h3>For Vaani - India</h3><p>Made for my friend Vaani in India.</p><div class="cardMeta"><span class="pill">Friend</span><span class="pill">India</span></div><div class="cardFoot"><span>Open for Vaani →</span><small>Netlify</small></div></a>
+    <a class="card" data-cat="game" href="https://incandescent-duckanoo-017884.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge pink">Game</span><span>↗</span></div><h3>Breast Game</h3><p>Our breast game. Fun, cheeky, interactive. Made to play together.</p><div class="cardMeta"><span class="pill">Interactive</span><span class="pill">For fun</span></div><div class="cardFoot"><span>Open game →</span><small>Netlify</small></div></a>
+    <a class="card" data-cat="game" href="https://storied-mooncake-0cdbbd.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Game • Chess</span><span>↗</span></div><h3>Chess Game</h3><p>My chess game. Play a full game in the browser, no install needed.</p><div class="cardMeta"><span class="pill">Chess</span><span class="pill">2 Player</span></div><div class="cardFoot"><span>Play chess →</span><small>Netlify</small></div></a>
+    <a class="card" data-cat="tool" href="https://profound-sprite-057867.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Tool</span><span>↗</span></div><h3>Certificate Maker</h3><p>Make a certificate in seconds. Type a name, pick a style, download it.</p><div class="cardMeta"><span class="pill">Generator</span><span class="pill">Download</span></div><div class="cardFoot"><span>Make a certificate →</span><small>Netlify</small></div></a>
+    <a class="card" data-cat="gift" href="https://sensational-dasik-e3cded.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Gift • For Sam</span><span>↗</span></div><h3>Happy Birthday Sam</h3><p>Made for Sam for her birthday. A little surprise page just for her.</p><div class="cardMeta"><span class="pill">Birthday</span><span class="pill">Personal</span></div><div class="cardFoot"><span>Open surprise →</span><small>Netlify</small></div></a>
+    <a class="card" data-cat="gift" href="https://extraordinary-brioche-8f996d.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">For Sam • Learning</span><span>↗</span></div><h3>Sam - Source Card Basics</h3><p>Showing Sam the basics of source cards. Simple, clear, easy to learn from.</p><div class="cardMeta"><span class="pill">Study</span><span class="pill">Basics</span></div><div class="cardFoot"><span>View basics →</span><small>Netlify</small></div></a>
+    <a class="card" data-cat="gift" href="https://tiny-piroshki-089e4e.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Gift • For Nazeema</span><span>↗</span></div><h3>For My Best Friend Nazeema</h3><p>Made for my best friend Nazeema. A page just for her.</p><div class="cardMeta"><span class="pill">Best Friend</span><span class="pill">Personal</span></div><div class="cardFoot"><span>Open for Nazeema →</span><small>Netlify</small></div></a>
+  </div>
+  <div id="more"><h3>More coming soon</h3><p>Send me your next project link and I will add it here.</p></div>
+  <p class="foot">Wavelord Headquarters • Built by hand • Tap a card to open the project</p>
+</main>
+</div>
+<script src="js/admin.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/errorLogger.js"></script>
+<script src="js/buddy.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});</script>
+</body></html>

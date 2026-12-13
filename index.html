@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Wavelord Headquarters - Home</title>
+<meta name="theme-color" content="#0A0A0F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/buddy.css">
+</head>
+<body>
+<div id="appWrap">
+<header id="appHeader">
+  <div class="brand">WAVELORD <b>HQ</b></div>
+  <div class="headBtns">
+    <button class="headBtn" id="adminBtn" onclick="adminLogin()">🔐 Admin Login</button>
+    <button class="headBtn ghost" id="lockBtn" onclick="adminLock()">Lock</button>
+    <button class="headBtn ghost" onclick="minimizeApp()">— Minimize</button>
+  </div>
+</header>
+<main id="stage">
+  <div id="top"><span>Wavelord Headquarters • <b>Home</b></span><span>2 Rooms</span></div>
+  <div class="title">Welcome, <span>Wavelord</span></div>
+  <p class="subtitle">Pick a room. Everything lives here now, clean and separate.</p>
+  <a class="room" href="portfolio.html"><span class="badge">Portfolio</span><h3>📁 My Projects</h3><p>22 projects. Games, apps, tools, research, collections, gifts.</p><div class="roomFoot"><span>Enter Portfolio →</span><small>Domino Style</small></div></a>
+  <a class="room featured" href="blessings.html"><span class="badge pink">Gratitude • Cyber</span><h3>🤍 Daily Blessings</h3><p>205 blessings. Cyberpunk edition. Search, random memory, add new.</p><div class="roomFoot"><span>Enter Blessings →</span><small>205 Entries</small></div></a>
+  <div id="more"><h3>More rooms coming soon</h3><p>When you make Site 3, we just add one more card here. We don't touch the other rooms.</p></div>
+  <p class="foot">Wavelord Headquarters • Built by hand • Tap a room to enter</p>
+</main>
+</div>
+<script src="js/admin.js"></script>
+<script src="js/errorLogger.js"></script>
+<script src="js/buddy.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});</script>
+</body></html>
