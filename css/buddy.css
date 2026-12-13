@@ -1,0 +1,26 @@
+/* BLESSINGS ROOM LOOK - edit anytime */
+body{background:radial-gradient(circle at 50% 0%,#2A0A2E,#070714 60%)}
+#stage{max-width:760px;margin:0 auto;padding:20px 16px 120px;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;display:flex;justify-content:space-between;color:#FF8AB0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.logo{color:#FF8AB0;letter-spacing:.14em;font-size:12px;font-weight:800;text-align:center;margin-top:8px}
+.blessTitle{font-size:38px;font-weight:900;text-align:center;color:#fff;margin-top:14px;line-height:1.1}
+.blessTitle span{color:#FF4FA3}.blessTitle em{color:#7DF9FF;font-style:normal;font-size:23px}
+.subtitle{color:#D8D8FF;text-align:center;margin-top:12px;line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+.stats .pill{background:#14142B;color:#fff;border:1.5px solid #7DF9FF;padding:11px 15px;border-radius:999px;font-weight:800;font-size:12px}
+.bcard{width:100%;background:#12122A;color:#F5F0FF;border:1.5px solid #3D3D7A;border-radius:18px;padding:19px;margin-top:16px}
+.bcard.glow{border-color:#FF4FA3;box-shadow:0 0 24px rgba(255,79,163,.22)}
+.num{color:#7DF9FF;font-weight:800;font-size:13px}
+.date{color:#CFCFFF;margin:7px 0;font-size:13px}
+.bbody{color:#fff;line-height:1.7;white-space:pre-wrap;font-size:15px}
+textarea{width:100%;min-height:150px;background:#070714;color:#fff;border:1.5px solid #3D3D7A;border-radius:14px;padding:14px;font-size:15px;line-height:1.6;margin-top:12px;font-family:inherit}
+.btnMain,.btnGhost,.fileBtn{min-height:48px;padding:12px 18px;border-radius:999px;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;border:none}
+.btnMain{background:#FF4FA3;color:#fff}
+.btnGhost,.fileBtn{background:#1A1A38;color:#fff;border:1.5px solid #7DF9FF}
+.fileBtn input{display:none}
+.btnRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;justify-content:center}
+#search{width:100%;min-height:54px;margin-top:16px;background:#070714;color:#fff;border:1.5px solid #7DF9FF;border-radius:14px;padding:14px;font-size:15px}
+.divider{color:#FF8AB0;letter-spacing:.14em;margin:24px 0 4px;font-weight:800;text-align:center}
+.small{color:#CFCFFF;font-size:11px;margin-top:14px;text-align:center;line-height:1.6}
+#list{width:100%}
+.tag{background:#FF4FA3;color:#fff;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:900;margin-left:8px}

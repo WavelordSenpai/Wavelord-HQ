@@ -1,0 +1,13 @@
+/* HOME ROOM LOOK - edit anytime */
+#stage{min-height:100vh;background:radial-gradient(circle at 50% 0%,#1A1505,#0A0A0A 60%);display:flex;flex-direction:column;align-items:center;padding:20px 14px 120px}
+#top{width:100%;max-width:560px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;color:#F3C677;text-transform:uppercase;font-weight:800}
+.title{margin-top:20px;font-size:32px;font-weight:900;text-align:center;color:#fff}.title span{color:#D4AF37}
+.subtitle{margin-top:10px;font-size:15px;color:#E8DFC8;text-align:center;line-height:1.6;max-width:460px}
+.room{display:block;text-decoration:none;width:100%;max-width:560px;margin-top:16px;background:#16161F;border:1.5px solid #554A28;border-radius:18px;padding:18px;color:#fff}
+.room:active{transform:scale(.98)}
+.room.featured{border-color:#D4AF37;background:linear-gradient(180deg,#241B05,#16161F)}
+.room h3{font-size:20px;margin-top:12px}.room p{color:#E8DFC8;line-height:1.6;margin-top:7px;font-size:14px}
+.roomFoot{margin-top:15px;padding-top:13px;border-top:1px solid #3A3320;display:flex;justify-content:space-between;color:#F3C677;font-weight:900;font-size:13px}
+.roomFoot small{color:#CFC6B0}
+#more{width:100%;max-width:560px;margin-top:18px;padding:20px;text-align:center;border:1.5px dashed #D4AF37;border-radius:18px;background:#14110A}
+#more p{color:#E8DFC8;margin-top:7px;line-height:1.6}

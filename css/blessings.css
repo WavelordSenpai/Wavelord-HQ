@@ -1,0 +1,27 @@
+body{background:radial-gradient(circle at 50% 0%,#2A0A2E,#070714 55%)!important;color:#F5F0FF!important}
+header{max-width:760px;margin:0 auto;padding:22px 16px 8px;text-align:center}
+.logo{color:#FF8AB0;font-family:'Share Tech Mono',monospace;letter-spacing:.14em;font-size:12px;font-weight:700}
+header h1{font-family:Orbitron,sans-serif;font-size:38px;line-height:1.1;color:#FFF;margin-top:14px}
+header h1 span{color:#FF4FA3} header h1 em{color:#7DF9FF;font-style:normal;font-size:24px}
+.sub{color:#D8D8FF!important;font-family:'Share Tech Mono',monospace;margin-top:12px;font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+.stats .pill{background:#14142B;color:#FFF;border:1.5px solid #7DF9FF;padding:11px 15px;border-radius:999px;font-weight:800;font-size:12px}
+.stats .pill.pink{border-color:#FF4FA3}
+.progress{height:8px;background:#1E1E3A;border-radius:99px;margin-top:18px;overflow:hidden}
+.progress i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#FF4FA3,#7DF9FF)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+.card{background:#12122A!important;color:#F5F0FF!important;border:1.5px solid #3D3D7A;border-radius:18px;padding:19px;margin-top:16px}
+.card.glow{border-color:#FF4FA3;box-shadow:0 0 24px rgba(255,79,163,.25)}
+.num{color:#7DF9FF;font-family:'Share Tech Mono',monospace;font-weight:700;font-size:13px}
+.date{color:#CFCFFF;margin:7px 0;font-size:13px}
+.body{color:#FFF!important;line-height:1.7;white-space:pre-wrap;font-size:15px}
+textarea{width:100%;min-height:150px;background:#070714;color:#FFF;border:1.5px solid #3D3D7A;border-radius:14px;padding:14px;font-size:15px;line-height:1.6}
+.btn-main,.btn-ghost,.file{min-height:48px;padding:12px 18px;border-radius:999px;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.btn-main{background:#FF4FA3;color:#FFF;border:none}
+.btn-ghost,.file{background:#1A1A38;color:#FFF!important;border:1.5px solid #7DF9FF}
+.file input{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.search input{width:100%;min-height:54px;margin-top:16px;background:#070714!important;color:#FFF!important;border:1.5px solid #7DF9FF;border-radius:14px;padding:14px;font-size:15px}
+.divider{text-align:center;color:#FF8AB0;font-family:'Share Tech Mono',monospace;margin:24px 0 4px;letter-spacing:.14em}
+.small{color:#CFCFFF!important;font-size:11px;margin-top:14px;text-align:center;line-height:1.6}
+.tag{background:#FF4FA3;color:#FFF;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:900;margin-left:8px}
