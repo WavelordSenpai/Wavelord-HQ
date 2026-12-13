@@ -1,0 +1,8 @@
+/* PORTFOLIO BEHAVIOR - domino + filters */
+let word="WAVELORD",isPlaying=false;
+function fit(){let w=document.getElementById('dominoWrap');if(!w)return;let avail=Math.min(window.innerWidth-28,520);let gap=6;let lw=Math.min(56,Math.max(30,(avail-gap*(word.length-1))/word.length));w.style.setProperty('--lw',lw+'px');w.style.setProperty('--lh',lw*1.75+'px');w.style.setProperty('--fs',lw*0.78+'px');}
+function build(){fit();let wrap=document.getElementById('dominoWrap');if(!wrap)return;wrap.innerHTML='';[...word].forEach(function(ch){let d=document.createElement('div');d.className='letter';d.innerHTML='<span>'+ch+'</span>';wrap.appendChild(d);});}
+function playFall(){if(isPlaying)return;isPlaying=true;let letters=[...document.querySelectorAll('.letter')];letters.forEach(function(l){l.classList.remove('falling');});letters.forEach(function(l,i){setTimeout(function(){l.classList.add('falling');},i*160);});setTimeout(function(){[...letters].reverse().forEach(function(l,ri){setTimeout(function(){l.classList.remove('falling');},ri*120);});setTimeout(function(){isPlaying=false;},letters.length*120+700);},letters.length*160+600);}
+function filterCards(cat,btn){document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');document.querySelectorAll('.card').forEach(function(c){c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';});}
+window.addEventListener('resize',build);
+build();setTimeout(playFall,500);setInterval(function(){if(!isPlaying)playFall();},6000);
