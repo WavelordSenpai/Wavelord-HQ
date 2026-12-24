@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/codex.css">
 <link rel="stylesheet" href="css/buddy.css">
 </head>
 <body>
@@ -31,6 +32,10 @@
   <p class="subtitle">Games, apps, tools, research, collections, and gifts I built. Tap any card to open it.</p>
   <div id="dominoWrap"></div><div id="floor"></div>
   <button id="replay" onclick="playFall()">Replay fall</button>
+  <div class="viewToggleBar" role="tablist" aria-label="View Mode">
+    <button type="button" class="viewToggleBtn on" data-view-toggle="static">▣ Static Cards</button>
+    <button type="button" class="viewToggleBtn" data-view-toggle="codex">✦ Codex UI</button>
+  </div>
   <div id="projSearchWrap">
     <input id="projSearch" type="search" placeholder="Search 22 projects (e.g. chess, canva, replit, research)..." oninput="filterCards()">
     <button id="projClear" type="button" aria-label="Clear search" onclick="clearProjSearch()">×</button>
@@ -47,7 +52,7 @@
     <button class="filter" data-cat="private" onclick="filterCards('private',this)">Private</button>
   </div>
   <div id="projCount">Showing 22 of 22 projects</div>
-  <div id="grid">
+  <div id="grid" class="static-only">
     <a class="card featured" data-cat="research" href="https://gleaming-horse-b32609.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Research • Featured</span><span>↗</span></div><h3>Plandemic - 4 Years In The Making</h3><p>Took 4 years to complete. Shows alternative sides to stories during Covid. Huge knowledge pool for diligent research.</p><div class="cardMeta"><span class="pill">4 Years Work</span><span class="pill">Covid Research</span><span class="pill">Knowledge Pool</span></div><div class="cardFoot"><span>Explore research →</span><small>Netlify</small></div></a>
     <a class="card" data-cat="game" href="https://view.genially.com/682cc40a284614819c48741e" target="_blank" rel="noopener"><div class="cardTop"><span class="badge pink">Game • Genially</span><span>↗</span></div><h3>Alchemical Dungeon</h3><p>Game I made using a Genially template. Explore the dungeon, alchemy style.</p><div class="cardMeta"><span class="pill">Genially</span><span class="pill">Dungeon</span><span class="pill">Alchemy</span></div><div class="cardFoot"><span>Play Alchemical Dungeon →</span><small>Genially</small></div></a>
     <a class="card" data-cat="game" href="https://view.genially.com/6a31d62dbae74fdca368c4ed" target="_blank" rel="noopener"><div class="cardTop"><span class="badge pink">Game • Genially</span><span>↗</span></div><h3>Wavelord Encryption Room</h3><p>Escape room game I made with Genially. Crack the codes, get out of the encryption room.</p><div class="cardMeta"><span class="pill">Genially</span><span class="pill">Escape Room</span><span class="pill">Codes</span></div><div class="cardFoot"><span>Enter the room →</span><small>Genially</small></div></a>
@@ -71,12 +76,15 @@
     <a class="card" data-cat="gift" href="https://extraordinary-brioche-8f996d.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">For Sam • Learning</span><span>↗</span></div><h3>Sam - Source Card Basics</h3><p>Showing Sam the basics of source cards. Simple, clear, easy to learn from.</p><div class="cardMeta"><span class="pill">Study</span><span class="pill">Basics</span></div><div class="cardFoot"><span>View basics →</span><small>Netlify</small></div></a>
     <a class="card" data-cat="gift" href="https://tiny-piroshki-089e4e.netlify.app/" target="_blank" rel="noopener"><div class="cardTop"><span class="badge">Gift • For Nazeema</span><span>↗</span></div><h3>For My Best Friend Nazeema</h3><p>Made for my best friend Nazeema. A page just for her.</p><div class="cardMeta"><span class="pill">Best Friend</span><span class="pill">Personal</span></div><div class="cardFoot"><span>Open for Nazeema →</span><small>Netlify</small></div></a>
   </div>
-  <div id="projEmpty">No projects match that filter or search. Tap All or clear search to view all 22 projects.</div>
-  <div id="more"><h3>More coming soon</h3><p>Send me your next project link and I will add it here.</p></div>
+  <div id="codexRoot"></div>
+  <div id="projEmpty" class="static-only">No projects match that filter or search. Tap All or clear search to view all 22 projects.</div>
+  <div id="more" class="static-only"><h3>More coming soon</h3><p>Send me your next project link and I will add it here.</p></div>
   <p class="foot">Wavelord Headquarters • Built by hand • Tap a card to open the project</p>
+  <p class="codexCredit">Inspired by Chuanqi Sun Continuous UI. Rebuilt by Viresh / Wavelord.</p>
 </main>
 </div>
 <script src="js/admin.js"></script>
+<script src="js/codex.js"></script>
 <script src="js/portfolio.js"></script>
 <script src="js/errorLogger.js"></script>
 <script src="js/buddy.js"></script>

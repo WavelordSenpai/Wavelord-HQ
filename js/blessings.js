@@ -3,6 +3,7 @@ let entries=[];
 try{entries=JSON.parse(localStorage.getItem('daily_blessings_cyber')||'[]');}catch(e){entries=[];}
 let newestFirst=true;
 let isLoadingArchive=false;
+let blessingsCodex=null;
 
 function notify(msg){
   if(typeof window.showToast==='function')window.showToast(msg);
@@ -145,7 +146,17 @@ document.addEventListener('DOMContentLoaded',function(){
       ev.target.value='';
     }
   });
+  if(window.WavelordCodex){
+    blessingsCodex=window.WavelordCodex.create({
+      key:'blessings',
+      rootId:'codexRoot',
+      themeClass:'theme-cyber',
+      title:'CODEX • DAILY BLESSINGS',
+      emptyMessage:'Loading your Daily Blessings archive from PDF... If empty, log in as Admin and load your PDF.'
+    });
+  }
   renderBlessings();
+  if(blessingsCodex) blessingsCodex.setViewMode(blessingsCodex.getViewMode());
   autoLoadBundledPdf();
 });
 
@@ -164,10 +175,12 @@ function renderBlessings(){
   list.innerHTML='';
   if(isLoadingArchive&&!entries.length){
     list.innerHTML='<div class="blessStatus">&gt; DECRYPTING ARCHIVE PDF... LOADING 205 MEMORIES</div>';
+    syncBlessingsCodex([]);
     return;
   }
   if(!f.length){
     list.innerHTML='<p style="text-align:center;color:#CFCFFF;margin-top:18px">'+(entries.length?'No blessings match your search.':'No entries yet. Admin: load your PDF to see your 205 blessings.')+'</p>';
+    syncBlessingsCodex([]);
     return;
   }
   let frag=document.createDocumentFragment();
@@ -180,6 +193,66 @@ function renderBlessings(){
     frag.appendChild(d);
   });
   list.appendChild(frag);
+  syncBlessingsCodex(f);
+}
+
+function splitGratitudes(text){
+  let raw=String(text||'').trim();
+  if(!raw)return [];
+  let parts=raw.split(/(?=(?:^|\n)\s*\d+\s*[\)\.\-]\s*)/).map(function(s){return s.trim();}).filter(Boolean);
+  if(parts.length>=2)return parts;
+  return raw.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+}
+
+function extractBlessingTags(e){
+  let tags=[e.type==='Morning Afformations'?'Morning Afformation':'Daily Gratitude'];
+  let lower=String(e.text||'').toLowerCase();
+  let keywords=[
+    ['family','Family'],['mom','Family'],['dad','Family'],['bro','Family'],['sis','Family'],
+    ['friend','Friends'],['bhavita','Bhavita'],['sam','Sam'],['vaani','Vaani'],['nazeema','Nazeema'],
+    ['music','Music'],['song','Music'],['fasting','Fasting'],['food','Food'],['health','Health'],
+    ['mayaro','Mayaro'],['beach','Nature'],['sunset','Nature'],['rain','Nature'],['peace','Peace'],
+    ['work','Work'],['build','Building'],['learn','Learning'],['book','Reading'],['god','Faith'],
+    ['love','Love'],['sleep','Rest'],['laugh','Joy'],['smile','Joy']
+  ];
+  keywords.forEach(function(pair){
+    if(lower.indexOf(pair[0])>-1 && tags.indexOf(pair[1])===-1) tags.push(pair[1]);
+  });
+  return tags.slice(0,6);
+}
+
+function syncBlessingsCodex(filtered){
+  if(!blessingsCodex)return;
+  if(isLoadingArchive && !entries.length){
+    blessingsCodex.setItems([]);
+    return;
+  }
+  let mapped=filtered.map(function(e,i){
+    let items3=splitGratitudes(e.text);
+    let shortLine=items3.map(function(s){return s.replace(/^\d+\s*[\)\.\-]\s*/,'').slice(0,55);}).join(' • ');
+    if(!shortLine)shortLine=String(e.text||'').replace(/\s+/g,' ').slice(0,110);
+    let prev=filtered[i-1];
+    let next=filtered[i+1];
+    let links=[];
+    if(next)links.push('→ motivates '+(next.date||('#'+next.num)));
+    if(prev)links.push('→ counters hard day (anchors #'+(prev.num)+')');
+    if(!links.length)links.push('→ anchors daily gratitude streak');
+    return {
+      id:e.type.toUpperCase()+' #'+e.num,
+      category:e.type==='Morning Afformations'?'AFFORMATION':'GRATITUDE',
+      title:e.date||(e.type+' #'+e.num),
+      short:shortLine,
+      why:e.type==='Morning Afformations'
+        ?'Morning mindset anchor recorded in your archive.'
+        :'Gratitude entry #'+e.num+' — capturing what mattered on this day.',
+      story:e.text,
+      factors:extractBlessingTags(e),
+      links:links,
+      steps:items3.map(function(s,idx){return 'Gratitude '+(idx+1)+': '+s.replace(/^\d+\s*[\)\.\-]\s*/,'').slice(0,60);}),
+      score:Math.min(1,0.78+(Math.min(items3.length,3)*0.07))
+    };
+  });
+  blessingsCodex.setItems(mapped);
 }
 
 function clearBlessingsSearch(){

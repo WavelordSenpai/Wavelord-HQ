@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/blessings.css">
+<link rel="stylesheet" href="css/codex.css">
 <link rel="stylesheet" href="css/buddy.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -35,6 +36,11 @@
     <span class="pill">TOTAL: <b id="count">0</b> ENTRIES</span>
     <span class="pill">NEXT: <b id="next"> #206</b></span>
     <span class="pill">STREAK: <b>KEEP GOING</b></span>
+  </div>
+
+  <div class="viewToggleBar" role="tablist" aria-label="View Mode">
+    <button type="button" class="viewToggleBtn on" data-view-toggle="static">▣ Static Cards</button>
+    <button type="button" class="viewToggleBtn" data-view-toggle="codex">✦ Codex UI</button>
   </div>
 
   <div class="bcard glow" data-admin-only>
@@ -70,12 +76,15 @@
     <input id="search" placeholder="> SEARCH ARCHIVE... e.g. Bhavita, fasting, music, Mayaro" oninput="renderBlessings()">
     <button id="clearSearch" type="button" aria-label="Clear search" onclick="clearBlessingsSearch()">×</button>
   </div>
-  <div class="divider">/// ARCHIVE LOG ///</div>
-  <div id="list"></div>
-  <p class="small">ADMIN: LOAD YOUR PDF TO IMPORT YOUR 205 BLESSINGS ON THIS DEVICE.</p>
+  <div class="divider static-only">/// ARCHIVE LOG ///</div>
+  <div id="list" class="static-only"></div>
+  <div id="codexRoot"></div>
+  <p class="small static-only">ADMIN: LOAD YOUR PDF TO IMPORT YOUR 205 BLESSINGS ON THIS DEVICE.</p>
+  <p class="codexCredit">Inspired by Chuanqi Sun Continuous UI. Rebuilt by Viresh / Wavelord.</p>
 </main>
 </div>
 <script src="js/admin.js"></script>
+<script src="js/codex.js"></script>
 <script src="js/blessings.js"></script>
 <script src="js/errorLogger.js"></script>
 <script src="js/buddy.js"></script>

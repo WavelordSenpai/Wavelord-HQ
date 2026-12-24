@@ -1,0 +1,474 @@
+/* WAVELORD CODEX UI ENGINE — Reusable vertical-breathe card system (Obsidian + Gold)
+   Rules: Fixed width (100% max 520px), vertical height only (90px..620px),
+   no transform:scale(), no horizontal expansion, live opacity fade. */
+
+.viewToggleBar{
+  width:100%;
+  max-width:560px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  padding:5px;
+  margin:14px auto 12px;
+  background:#111018;
+  border:1.5px solid #554A28;
+  border-radius:999px;
+}
+.viewToggleBtn{
+  min-height:44px;
+  border:none;
+  border-radius:999px;
+  background:transparent;
+  color:#E8DFC8;
+  font-family:'Plus Jakarta Sans',Inter,sans-serif;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  transition:background .18s,color .18s;
+  padding:0 10px;
+}
+.viewToggleBtn.on{
+  background:linear-gradient(180deg,#F3C677,#D4AF37);
+  color:#0A0A0F;
+}
+
+/* Codex root wrapper sits inside room page when active */
+.codex-root{
+  display:none;
+  width:100%;
+  max-width:100%;
+  flex-direction:column;
+  align-items:center;
+  margin-top:8px;
+  position:relative;
+}
+body.codex-mode .codex-root{display:flex}
+body.codex-mode .static-only{display:none!important}
+
+/* Header chip inside Codex */
+.codex-head{
+  width:100%;
+  max-width:560px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  background:#0D0D14;
+  border:1px solid #3A3320;
+  border-radius:14px;
+  margin-bottom:10px;
+}
+.codex-head-title b{
+  display:block;
+  font-family:'Cinzel',Georgia,serif;
+  font-size:12px;
+  color:#F3C677;
+  letter-spacing:.1em;
+}
+.codex-head-title small{
+  display:block;
+  font-size:10px;
+  color:#CFC6B0;
+  letter-spacing:.06em;
+  margin-top:2px;
+}
+.codex-chip{
+  flex-shrink:0;
+  border:1px solid #D4AF37;
+  background:#1A1508;
+  color:#F3C677;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+
+/* Optional deck pager when DYNAMIC mode has > 12 entries */
+.codex-pager{
+  display:none;
+  width:100%;
+  max-width:520px;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+  padding:6px 10px;
+  background:#111018;
+  border:1px solid #3A3320;
+  border-radius:999px;
+}
+.codex-pager.show{display:flex}
+.codex-pager button{
+  min-height:38px;
+  min-width:68px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1px solid #554A28;
+  background:#1A1A24;
+  color:#F3C677;
+  font-weight:800;
+  font-size:12px;
+}
+.codex-pager button:disabled{opacity:.35;cursor:not-allowed}
+.codex-pager span{font-size:11px;font-weight:700;color:#E8DFC8;text-align:center}
+
+/* Stage: STATIC mode = scrollable vertical column; DYNAMIC mode = free 2D canvas */
+.codex-stage{
+  width:100%;
+  position:relative;
+  background:radial-gradient(600px 400px at 50% 25%,rgba(212,175,55,.1),transparent 65%);
+  border-radius:20px;
+  padding:8px 0 180px;
+}
+.codex-stage.is-static{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  min-height:220px;
+  touch-action:pan-y;
+}
+.codex-stage.is-dynamic{
+  height:min(68dvh,640px);
+  min-height:460px;
+  overflow:hidden;
+  border:1px solid #3A3320;
+  background:radial-gradient(560px 380px at 50% 42%,rgba(212,175,55,.14),#07070C 72%);
+  padding:0;
+  touch-action:none;
+}
+
+/* Codex Card: fixed width (100% max 520px), vertical height breathes ONLY */
+.codex-card{
+  width:100%;
+  max-width:520px;
+  background:#0D0F18;
+  border:1.5px solid #3A3320;
+  border-radius:18px;
+  padding:13px 14px 26px;
+  overflow:hidden;
+  position:relative;
+  user-select:none;
+  -webkit-user-select:none;
+  will-change:height;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  color:#F5F0E6;
+}
+.codex-stage.is-static .codex-card{
+  touch-action:pan-y;
+  cursor:pointer;
+}
+.codex-stage.is-dynamic .codex-card{
+  position:absolute;
+  width:min(calc(100% - 20px),520px);
+  max-width:520px;
+  transform:translate(-50%,0);
+  touch-action:none;
+  cursor:grab;
+  will-change:height,top,left;
+}
+.codex-stage.is-dynamic .codex-card:active{cursor:grabbing}
+.codex-card.sel{
+  border-color:#D4AF37;
+  box-shadow:0 0 0 2px rgba(212,175,55,.35),0 14px 36px rgba(0,0,0,.65);
+}
+
+/* Blessings room subtle cyber accent on Codex cards */
+.theme-cyber .codex-card{
+  background:#101024;
+  border-color:#3D3D7A;
+}
+.theme-cyber .codex-card.sel{
+  border-color:#FF4FA3;
+  box-shadow:0 0 0 2px rgba(255,79,163,.35),0 14px 36px rgba(0,0,0,.65);
+}
+.theme-cyber .codex-card .cx-s{color:#7DF9FF}
+.theme-cyber .codex-card .cx-bar i{background:linear-gradient(90deg,#FF4FA3,#7DF9FF)}
+.theme-cyber .codex-card .cx-pill{background:#191938;border-color:#4B4B90;color:#F5F0FF}
+.theme-cyber .codex-card .cx-link-btn{background:#FF4FA3;color:#fff;border-color:#FF8AB0}
+
+/* Inner card typography */
+.cx-id{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;
+  color:#CFC6B0;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cx-t{
+  font-family:'Cinzel',Georgia,serif;
+  font-size:16px;
+  font-weight:900;
+  line-height:1.18;
+  color:#FFFFFF;
+  margin-top:3px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cx-s{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;
+  color:#F3C677;
+  margin-top:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cx-bar{
+  height:4px;
+  background:#1F1D2B;
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:6px;
+}
+.cx-bar i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#D4AF37,#F3C677);
+  border-radius:99px;
+}
+.cx-short{
+  font-size:12px;
+  color:#E8DFC8;
+  line-height:1.4;
+  margin-top:7px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cx-sec{
+  transition:opacity .05s linear,max-height .05s linear;
+  overflow:hidden;
+  opacity:0;
+  max-height:0px;
+}
+.cx-mini{
+  font-size:12.5px;
+  color:#E8DFC8;
+  line-height:1.5;
+  margin-top:8px;
+}
+.cx-mini b{
+  color:#F3C677;
+  letter-spacing:.04em;
+}
+.cx-story{
+  white-space:pre-wrap;
+  color:#FFFFFF;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(212,175,55,.18);
+  border-radius:10px;
+  padding:8px 10px;
+  max-height:170px;
+  overflow-y:auto;
+}
+.cx-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  margin-top:6px;
+}
+.cx-pill{
+  display:inline-block;
+  font-size:10.5px;
+  font-weight:700;
+  background:#1A1A26;
+  border:1px solid #554A28;
+  color:#F5F0E6;
+  padding:3px 8px;
+  border-radius:999px;
+}
+.cx-links{
+  margin-top:7px;
+  font-size:11.5px;
+  color:#7DF9FF;
+  line-height:1.45;
+}
+.cx-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.cx-link-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid #F3C677;
+  background:#D4AF37;
+  color:#0A0A0F;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:900;
+}
+.cx-del-btn{
+  min-height:38px;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(193,39,45,.65);
+  background:rgba(193,39,45,.15);
+  color:#FFB4B8;
+  font-size:12px;
+  font-weight:800;
+}
+.cx-hint-foot{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:5px;
+  text-align:center;
+  font-family:'Share Tech Mono',monospace;
+  font-size:9.5px;
+  color:#A69E87;
+  letter-spacing:.06em;
+  pointer-events:none;
+}
+
+/* Empty state inside Codex */
+.codex-empty{
+  width:100%;
+  max-width:520px;
+  text-align:center;
+  padding:28px 18px;
+  border:1.5px dashed #554A28;
+  border-radius:18px;
+  background:rgba(17,16,24,.8);
+  color:#E8DFC8;
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* Fixed bottom controls bar in Codex mode */
+.codex-controls{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:850;
+  background:rgba(7,8,14,.95);
+  backdrop-filter:blur(10px);
+  border-top:1.5px solid #3A3320;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  display:none;
+}
+body.codex-mode .codex-controls{display:block}
+.codex-modes{
+  display:flex;
+  gap:6px;
+  max-width:520px;
+  margin:0 auto;
+}
+.codex-modes button{
+  flex:1;
+  min-height:44px;
+  padding:8px 6px;
+  border-radius:999px;
+  background:#151624;
+  color:#F5F0E6;
+  border:1px solid #554A28;
+  font-weight:800;
+  font-size:11px;
+  letter-spacing:.04em;
+}
+.codex-modes button.on{
+  background:#D4AF37;
+  color:#0A0A0F;
+  border-color:#F3C677;
+}
+.codex-modes button#cxCamBtn.on{
+  background:#14B8A6;
+  color:#041A18;
+  border-color:#5EEAD4;
+}
+.codex-hint{
+  font-size:10.5px;
+  color:#CFC6B0;
+  text-align:center;
+  margin-top:5px;
+  max-width:520px;
+  margin-left:auto;
+  margin-right:auto;
+  line-height:1.35;
+}
+
+/* Floating live readout during pinch / camera breathe */
+#codexRead{
+  position:fixed;
+  top:72px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:9500;
+  background:#D4AF37;
+  color:#0A0A0F;
+  padding:7px 14px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:11px;
+  letter-spacing:.04em;
+  display:none;
+  pointer-events:none;
+  max-width:calc(100vw - 24px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);
+}
+
+/* MediaPipe hand cursor + corner preview */
+#codexCursor{
+  position:fixed;
+  width:24px;
+  height:24px;
+  border:3px solid #D4AF37;
+  border-radius:50%;
+  z-index:9600;
+  pointer-events:none;
+  display:none;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 0 4px rgba(212,175,55,.28);
+}
+#codexCursor.pinch{background:#D4AF37}
+#codexCamPreview{
+  position:fixed;
+  right:10px;
+  top:72px;
+  width:110px;
+  height:82px;
+  z-index:9400;
+  border:2px solid #D4AF37;
+  border-radius:10px;
+  object-fit:cover;
+  transform:scaleX(-1);
+  background:#000;
+}
+
+/* Keep Wave Buddy FAB cleanly above Codex bottom controls bar */
+body.codex-mode #buddyFab{
+  bottom:calc(88px + env(safe-area-inset-bottom));
+}
+body.codex-mode #buddyMenu,
+body.codex-mode #buddyChat{
+  bottom:calc(158px + env(safe-area-inset-bottom));
+}
+
+.codexCredit{
+  margin-top:14px;
+  font-size:11px;
+  color:#9E957F;
+  text-align:center;
+  line-height:1.5;
+}
+body.codex-mode .codexCredit{
+  margin-bottom:92px;
+}

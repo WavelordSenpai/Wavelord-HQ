@@ -1,20 +1,25 @@
 /* WAVELORD sw.js - NEVER cache functions */
-const CACHE_NAME = 'wavelord-hq-v2.1.0';
+const CACHE_NAME = 'wavelord-hq-v2.2.2';
 const SHELL = [
   './',
   './index.html',
   './portfolio.html',
   './blessings.html',
+  './milestones.html',
   './manifest.json',
   './css/theme.css',
   './css/home.css',
   './css/portfolio.css',
   './css/blessings.css',
+  './css/milestones.css',
+  './css/codex.css',
   './css/buddy.css',
   './js/admin.js',
+  './js/codex.js',
   './js/buddy.js',
   './js/portfolio.js',
   './js/blessings.js',
+  './js/milestones.js',
   './js/errorLogger.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
